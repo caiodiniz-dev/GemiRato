@@ -124,6 +124,12 @@ body {
   height: 100vh;
   display: flex;
   max-width: 100%;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }
 
 /* Sidebar (barra lateral) */
