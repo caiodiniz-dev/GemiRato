@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GemiRato - Chat IA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Tela de Carregamento Inicial -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-container">
+      <div class="loading-animation">
+        <img src="rato.png" alt="GemiRato" class="loading-rat">
+        <div class="loading-spinner"></div>
+      </div>
+      <h1 class="loading-title">GemiRato</h1>
+      <p class="loading-text">preparado para molestar...?</p>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <!-- Botão de nova conversa -->
+    <button id="newChatBtn" class="new-chat-btn">+ Nova Conversa</button>
+
+    <!-- Histórico de conversas -->
+    <div class="history-section">
+      <h3 class="history-title">Histórico</h3>
+      <div class="conversations" id="conversationsList"></div>
+    </div>
+
+    <!-- Seção de ferramentas -->
+    <div class="tools-section">
+      <button id="exportBtn" class="tool-btn" title="Exportar conversa"> Exportar</button>
+      <button id="themeBtn" class="tool-btn" title="Alternar tema"> Tema</button>
+      <button id="settingsBtn" class="tool-btn" title="Configurações"> Config</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Header/Cabeçalho com título -->
+    <header class="header">
+      <div class="header-left">
+        <button id="mobileMenuBtn" class="mobile-menu-btn" title="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="header-content">
+        <h1 class="title">GemiRato</h1>
+        <p class="subtitle">Seu assistente de IA</p>
+      </div>
+    </header>
+
+    <!-- Área principal do chat -->
+    <main class="chat-container">
+      <!-- Área de mensagens -->
+      <div class="messages" id="messagesContainer">
+        <!-- Logo grande do rato no centro -->
+        <div class="welcome-section">
+          <div class="welcome-logo-container">
+            <img src="rato.png" alt="GemiRato" class="rat-logo-large">
+          </div>
+          <h2>Olá! Eu sou o GemiRato</h2>
+          <p class="welcome-subtitle">seu molestador favorito</p>
+
+          <!-- Sugestões de início -->
+          <div class="suggestions">
+            <div class="suggestion-item"> "Como você está?"</div>
+            <div class="suggestion-item"> "voce sabe Rimar?"</div>
+            <div class="suggestion-item"> "voce e gay?"</div>
+            <div class="suggestion-item"> "oque voce acha da bia e da yasmin?"</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input e envio de mensagens -->
+      <div class="input-area">
+        <div class="input-wrapper">
+          <input type="text" id="messageInput" class="message-input" placeholder="Digite uma mensagem..."
+            autocomplete="off">
+          <button id="sendButton" class="send-button" title="Enviar (Enter)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Pressione Enter para enviar ou Ctrl+Enter</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobileMenuDrawer" class="mobile-menu-drawer">
+    <div class="mobile-menu-content">
+      <div class="mobile-menu-header">
+        <h3>Menu</h3>
+        <button id="closeMobileMenu" class="mobile-menu-close">✕</button>
+      </div>
+      <div class="mobile-menu-items">
+        <button id="mobileNewChat" class="mobile-menu-item">+ Nova Conversa</button>
+        <button id="mobileExport" class="mobile-menu-item"> Exportar</button>
+        <button id="mobileTheme" class="mobile-menu-item"> Tema</button>
+        <button id="mobileSettings" class="mobile-menu-item"> Configurações</button>
+        <hr class="mobile-menu-divider">
+        <div class="mobile-history-label">Histórico:</div>
+        <div id="mobileHistoryList" class="mobile-history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Configurações -->
+  <div class="settings-modal" id="settingsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Configurações</h2>
+        <button class="modal-close" id="closeModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-item">
+          <label>Tamanho da Fonte:</label>
+          <div class="slider-container">
+            <input type="range" id="fontSizeSlider" min="12" max="18" value="14" class="slider">
+            <span id="fontSizeValue">14px</span>
+          </div>
+        </div>
+        <div class="setting-item">
+          <label>Velocidade de Resposta:</label>
+          <div class="slider-container">
+            <input type="range" id="speedSlider" min="200" max="3000" value="1000" step="100" class="slider">
+            <span id="speedValue">1000ms</span>
+          </div>
+        </div>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="soundToggle"> Som nas notificações
+          </label>
+        </div>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="autoScrollToggle" checked> Auto-scroll nas mensagens
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay do Modal -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+
+  <!-- Script JavaScript -->
+  <script src="script.js"></script>
+</body>
+
+</html>
